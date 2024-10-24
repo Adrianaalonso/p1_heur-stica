@@ -1,21 +1,38 @@
 data;
-/*sección de datos*/
 
-set PLANES:= P1 P2 P3 P4 P5;
-set FEES:= F1 F2 F3;
+/* Definición de sets */
+set PLANES := PL1 PL2 PL3 PL4 PL5;  /* Conjunto de aviones */
+set FEES := F1 F2 F3;               /* Conjunto de tipos de tickets */
 
-param sitios_avion
-    1 90
-    2 120
-    3 200
-    4 150
-    5 190;
+/* Parámetros */
+param seats_plane :=                /* Asientos disponibles en cada avión */
+    PL1 90
+    PL2 120
+    PL3 200
+    PL4 150
+    PL5 190;
 
-param capacity_avion
-    1 1700
-    2 2700
-    3 1300
-    4 1700
-    5 2000;
+param capacity_plane :=             /* Capacidad de equipaje en cada avión */
+    PL1 1700
+    PL2 2700
+    PL3 1300
+    PL4 1700
+    PL5 2000;
+
+param min_business := 10;           /* Mínimo de tickets de business */
+param min_leisure := 20;            /* Mínimo de tickets de leisure */
+param proportion := 0.6;            /* Proporción  */
+
+
+param price :=                      /* Precio de cada tipo de ticket */
+    F1 19
+    F2 49
+    F3 69;
+
+
+param weight :=                     /* Peso del equipaje permitido para cada tipo de ticket */
+    F1 1
+    F2 20
+    F3 40;
 
 end;
