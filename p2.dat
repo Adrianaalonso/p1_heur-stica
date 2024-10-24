@@ -1,48 +1,41 @@
-
-set Av := 1 2 3 4 5;
-set Slot := 1 2 3 4 5 6;
-set Pistas := 1 2 3 4;
+set PLANES := PL1 PL2 PL3 PL4 PL5;
+set SLOTS := S1 S2 S3 S4 S5 S6;
+set RUNWAYS := R1 R2 R3 R4;
 
 param disponibilidad:
-        p1 p2 p3 p4 :=
-    1   0  0  1  1
-    2   0  0  1  0
-    
-
+        R1 R2 R3 R4 :=
+    S1   0  0  1  1
+    S2   0  0  1  0
+    S3   0  1  1  0
+    S4   0  1  0  0
+    S5   1  0  0  1
+    S6   1  0  1  1;
 
 param llegada :=
-1 8.00
-2 9.15
-3 10.30
-4 12.00
-5 14.20;
+PL1 550
+PL2 535
+PL3 580
+PL4 595
+PL5 610;
 
 param hora_limite :=
-1 9.00
-2 10.00
-3 11.30
-4 13.00
-5 15.30;
-
-param coste_adicional :=
-1 50
-2 60
-3 70
-4 80
-5 90;
+ PL1 540
+ PL2 555
+ PL3 570
+ PL4 585
+ PL5 600;
 
 param llegada_limite :=
-1 9.00
-2 10.30
-3 12.00
-4 13.30
-5 15.00
-6 16.00;
+ S1 650
+ S2 570
+ S3 600
+ S4 615
+ S5 630
+ S6 640;
 
-param disponibilidad : 1 2 3 4 :=
-  1  1 0 1 1
-  2  1 1 0 1
-  3  1 1 1 0
-  4  0 1 1 1
-  5  1 0 1 1
-  6  1 1 1 1;
+param coste_adicional :=
+ PL1 100
+ PL2 200
+ PL3 150
+ PL4 250
+ PL5 200;
