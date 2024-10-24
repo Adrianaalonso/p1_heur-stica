@@ -1,3 +1,9 @@
+data;
+/*sección de datos*/
+
+set PLANES:= P1 P2 P3 P4 P5;
+set FEES:= F1 F2 F3;
+
 param sitios_avion
     1 90
     2 120
@@ -11,3 +17,5 @@ param capacity_avion
     3 1300
     4 1700
     5 2000;
+
+end;

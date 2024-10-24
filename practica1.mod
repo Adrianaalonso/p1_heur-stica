@@ -1,9 +1,13 @@
-var x{i in 1..5, j in 1..3} >= 0, integer;
+/*set tarifas y aviones*/
+set PLANES;
+set FEES;
+/*parámetros*/
 param sitios_avion{i in 1..5};
 param capacity_avion{i in 1..5};
 param min_business :=10;
 param min_leisure :=20;
-set aviones := 1..5;
+
+var x{i in 1..5, j in 1..3} >= 0, integer;
 
 maximize z:
     sum{i in aviones} (19*x[i,1]+ 49*x[i,2]+ 69*x[i,3]);
