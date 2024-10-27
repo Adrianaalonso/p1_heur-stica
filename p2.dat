@@ -1,12 +1,22 @@
+/* Conjunto de aviones */
 set PLANES := PL1 PL2 PL3 PL4 PL5;
+
+/* Conjunto de slots */
 set SLOT := S1 S2 S3 S4 S5 S6;
+
+/* Conjunto de carriles */
 set LANE := L1 L2 L3 L4;
 
+/* Slots disponibles para el cada pista*/
 set available_slot_1 := S5 S6;
 set available_slot_2 := S3 S4;
 set available_slot_3 := S1 S2 S3 S6;
 set available_slot_4 := S1 S5 S6;
 
+
+param T := 100000; 
+
+/* Hora de inicio de cada slot */
 param slot_start :=
     S1 540
     S2 555
@@ -15,6 +25,7 @@ param slot_start :=
     S5 600
     S6 615;
 
+/* Situa cada slot con el slot anterior */
 param previous_slot :=
     S1 S1
     S2 S1
@@ -23,6 +34,7 @@ param previous_slot :=
     S5 S4
     S6 S5;
 
+/* Hora de llegada programada para cada avión */
 param programmed_arrival :=
     PL1 550
     PL2 535
@@ -30,6 +42,7 @@ param programmed_arrival :=
     PL4 595
     PL5 610;
 
+/* Coste adicional asociado con el tiempo de espera de cada avión */
 param additional_cost :=
     PL1 100
     PL2 200
@@ -37,6 +50,7 @@ param additional_cost :=
     PL4 250
     PL5 200;
 
+/* Hora límite de llegada para cada avión */
 param arrival_limit_time :=
     PL1 615
     PL2 570
@@ -44,6 +58,7 @@ param arrival_limit_time :=
     PL4 615
     PL5 630;
 
+/* Situa cada slot con el siguiente slot */
 param consecutive_slots :=
     S1 S2
     S2 S3
