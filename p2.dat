@@ -1,64 +1,55 @@
-data;
+set PLANES := PL1 PL2 PL3 PL4 PL5;
+set SLOT := S1 S2 S3 S4 S5 S6;
+set LANE := L1 L2 L3 L4;
 
-set AV := A1 A2 A3 A4 A5;
-set ST := S1 S2 S3 S4 S5 S6;
-set PT := P1 P2 P3 P4;
+set available_slot_1 := S5 S6;
+set available_slot_2 := S3 S4;
+set available_slot_3 := S1 S2 S3 S6;
+set available_slot_4 := S1 S5 S6;
 
-/* Parámetros */
-param HA := 
-    A1 550    /* 9:10 = 550 minutos */
-    A2 535    /* 8:55 = 535 minutos */
-    A3 580    /* 9:40 = 580 minutos */
-    A4 595    /* 9:55 = 595 minutos */
-    A5 610;   /* 10:10 = 610 minutos */
+param slot_start :=
+    S1 540
+    S2 555
+    S3 570
+    S4 585
+    S5 600
+    S6 615;
 
-param L :=
-    A1 615    /* 10:15 = 615 minutos */
-    A2 570    /* 9:30 = 570 minutos */
-    A3 600    /* 10:00 = 600 minutos */
-    A4 615    /* 10:15 = 615 minutos */
-    A5 630;   /* 10:30 = 630 minutos */
+param previous_slot :=
+    S1 S1
+    S2 S1
+    S3 S2
+    S4 S3
+    S5 S4
+    S6 S5;
 
-param RT :=
-    S1 540    /* 9:00 = 540 minutos */
-    S2 555    /* 9:15 = 555 minutos */
-    S3 570    /* 9:30 = 570 minutos */
-    S4 585    /* 9:45 = 585 minutos */
-    S5 615    /* 10:15 = 615 minutos */
-    S6 630;   /* 10:30 = 630 minutos */
+param programmed_arrival :=
+    PL1 550
+    PL2 535
+    PL3 580
+    PL4 595
+    PL5 610;
 
-param C :=
-    A1 100
-    A2 200
-    A3 150
-    A4 250
-    A5 200;
+param additional_cost :=
+    PL1 100
+    PL2 200
+    PL3 150
+    PL4 250
+    PL5 200;
 
-/* Disponibilidad específica de slots y pistas */
-param disponibilidad :=
-    [S1, P1] 1
-    [S1, P2] 1
-    [S1, P3] 0
-    [S1, P4] 0
-    [S2, P1] 1
-    [S2, P2] 1
-    [S2, P3] 0
-    [S2, P4] 1
-    [S3, P1] 1
-    [S3, P2] 0
-    [S3, P3] 0
-    [S3, P4] 1
-    [S4, P1] 1
-    [S4, P2] 0
-    [S4, P3] 1
-    [S4, P4] 1
-    [S5, P1] 0
-    [S5, P2] 1
-    [S5, P3] 1
-    [S5, P4] 0
-    [S6, P1] 0
-    [S6, P2] 1
-    [S6, P3] 0
-    [S6, P4] 0;
+param arrival_limit_time :=
+    PL1 615
+    PL2 570
+    PL3 600
+    PL4 615
+    PL5 630;
+
+param consecutive_slots :=
+    S1 S2
+    S2 S3
+    S3 S4
+    S4 S5
+    S5 S6
+    S6 S6;
 
 end;

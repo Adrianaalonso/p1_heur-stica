@@ -1,48 +1,51 @@
-set AV;  /* Conjunto de aviones */
-set ST;  /* Conjunto de slots */
-set PT;  /* Conjunto de pistas */
+set PLANES;
+set SLOT;
+set LANE;
 
-/* Parámetros */
-param HA{AV};  /* Hora de aterrizaje */
-param RT{ST};  /* Tiempo de aterrizaje */
-param L{AV};   /* Hora límite de aterrizaje */
-param C{AV};   /* Coste adicional por retraso */
-param disponibilidad{ST, PT}, binary;  /* Disponibilidad de slots y pistas */
-param M := 10000;  /* Un valor suficientemente grande */
+set available_slot_1;
+set available_slot_2;
+set available_slot_3;
+set available_slot_4;
 
-/* Variables */
-var aterrizaje_correcto_o_no{AV, ST, PT}, binary;  /* Variable binaria que indica si un avión aterriza en un slot y pista específicos */
-var retraso{AV} >= 0;  /* Variable que representa el retraso en minutos para cada avión */
+param consecutive_slots{SLOT} symbolic;
+param previous_slot{SLOT} symbolic;
 
-/* Función objetivo: minimizar el coste total de los retrasos */
-minimize coste_total_retrasos: 
-    sum{i in AV} C[i] * retraso[i];
+param slot_start{SLOT};
+param programmed_arrival{PLANES};
+param additional_cost{PLANES};
+param arrival_limit_time{PLANES};
 
-/* Restricciones */
-s.t. avion_aterrizado{i in AV}: 
-    sum{j in ST, k in PT} aterrizaje_correcto_o_no[i, j, k] = 1;  /* Cada avión debe aterrizar en exactamente un slot y pista */
+param T := 10000; # Ajuste de T para ser consistente con el primer modelo
 
-s.t. capacidad_maxima_slot {j in ST, k in PT}: 
-    sum{i in AV} aterrizaje_correcto_o_no[i, j, k] <= 1;  /* Un slot y pista no pueden ser asignados a más de un avión */
+var does_plane_arrive{PLANES, SLOT, LANE} binary;
+set is_it_available := {j in SLOT: j < card(SLOT)};
 
-/* Restricción para asegurar que el slot asignado esté libre */
-s.t. slot_libre {i in AV, j in ST, k in PT}:
-    aterrizaje_correcto_o_no[i, j, k] <= disponibilidad[j, k];  /* Un avión solo puede aterrizar en un slot y pista si están disponibles */
+set lane_availability{k in LANE} :=
+    if k == "L1" then available_slot_1
+    else if k == "L2" then available_slot_2
+    else if k == "L3" then available_slot_3
+    else available_slot_4;
 
-/* Restricción 4: El inicio del slot de aterrizaje debe ser igual o posterior a la hora de llegada del avión */
-s.t. horario_aterrizaje_inicio {i in AV, j in ST, k in PT}:
-    RT[j] * aterrizaje_correcto_o_no[i, j, k] >= HA[i] * aterrizaje_correcto_o_no[i, j, k];
+minimize cost:
+    sum{i in PLANES, j in SLOT, k in LANE} ((slot_start[j] - programmed_arrival[i]) * additional_cost[i] * does_plane_arrive[i,j,k]);
 
-/* Restricción 5: El inicio del slot de aterrizaje debe ser menor o igual a la hora límite de aterrizaje */
-s.t. horario_aterrizaje_limite {i in AV, j in ST, k in PT}:
-    RT[j] * aterrizaje_correcto_o_no[i, j, k] <= L[i] * aterrizaje_correcto_o_no[i, j, k];
+s.t. restrict1{i in PLANES}:
+    sum{j in SLOT, k in LANE} does_plane_arrive[i,j,k] = 1;
 
-/* Cálculo del retraso: El retraso es la diferencia entre la hora del slot asignado y la hora de llegada */
-s.t. calcular_retraso {i in AV}:
-    retraso[i] >= sum{j in ST, k in PT} (RT[j] - HA[i]) * aterrizaje_correcto_o_no[i, j, k];
+s.t. restrict2{j in SLOT, k in LANE}:
+    sum{i in PLANES} does_plane_arrive[i,j,k] <= 1;
 
-/* Resolver el modelo */
+s.t. restrict3{i in PLANES, j in SLOT, k in LANE}:
+    slot_start[j] <= arrival_limit_time[i] + T * (1 - does_plane_arrive[i,j,k]);
+
+s.t. restrict4{i in PLANES, j in SLOT, k in LANE}:
+    slot_start[j] >= programmed_arrival[i] - T * (1 - does_plane_arrive[i,j,k]);
+
+s.t. restrict5{i in PLANES, j in SLOT, k in LANE: consecutive_slots[j] != j and previous_slot[j] != j}:
+    does_plane_arrive[i,j,k] + sum{m in PLANES: m != i} (does_plane_arrive[m, consecutive_slots[j], k] + does_plane_arrive[m, previous_slot[j], k]) <= 1;
+
+s.t. restrict6{i in PLANES, j in SLOT, k in LANE}:
+    does_plane_arrive[i,j,k] <= (if j in lane_availability[k] then 1 else 0);
+
 solve;
-
-/* Mostrar resultados */
-display coste_total_retrasos, aterrizaje_correcto_o_no;
+display cost;
