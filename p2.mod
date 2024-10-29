@@ -71,3 +71,4 @@ s.t. respect_lane_availability {i in PLANES, j in SLOT, k in LANE}:
 
 solve;
 display cost;
+end;

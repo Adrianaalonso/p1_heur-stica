@@ -1,0 +1,105 @@
+data;
+
+/* Definición de sets */
+set PLANES := PL1 PL2 PL3 PL4 PL5;  /* Conjunto de aviones */
+set FEES := F1 F2 F3;               /* Conjunto de tipos de tickets */
+
+/* Parámetros */
+param seats_plane :=                /* Asientos disponibles en cada avión */
+    PL1 90
+    PL2 120
+    PL3 200
+    PL4 150
+    PL5 190;
+
+param capacity_plane :=             /* Capacidad de equipaje en cada avión */
+    PL1 1700
+    PL2 2700
+    PL3 1300
+    PL4 1700
+    PL5 2000;
+
+param min_business := 10;           /* Mínimo de tickets de business */
+param min_leisure := 20;            /* Mínimo de tickets de leisure */
+param proportion := 0.6;            /* Proporción  */
+
+
+param price :=                      /* Precio de cada tipo de ticket */
+    F1 19
+    F2 49
+    F3 69;
+
+
+param weight :=                     /* Peso del equipaje permitido para cada tipo de ticket */
+    F1 1
+    F2 20
+    F3 40;
+
+
+/* Conjunto de slots */
+set SLOT := S1 S2 S3 S4 S5 S6;
+
+/* Conjunto de carriles */
+set LANE := L1 L2 L3 L4;
+
+/* Slots disponibles para el cada pista*/
+set available_slot_1 := S5 S6;
+set available_slot_2 := S3 S4;
+set available_slot_3 := S1 S2 S3 S6;
+set available_slot_4 := S1 S5 S6;
+
+
+param T := 100000; 
+
+/* Hora de inicio de cada slot */
+param slot_start :=
+    S1 540
+    S2 555
+    S3 570
+    S4 585
+    S5 600
+    S6 615;
+
+/* Situa cada slot con el slot anterior */
+param previous_slot :=
+    S1 S1
+    S2 S1
+    S3 S2
+    S4 S3
+    S5 S4
+    S6 S5;
+
+/* Hora de llegada programada para cada avión */
+param programmed_arrival :=
+    PL1 550
+    PL2 535
+    PL3 580
+    PL4 595
+    PL5 610;
+
+/* Coste adicional asociado con el tiempo de espera de cada avión */
+param additional_cost :=
+    PL1 100
+    PL2 200
+    PL3 150
+    PL4 250
+    PL5 200;
+
+/* Hora límite de llegada para cada avión */
+param arrival_limit_time :=
+    PL1 615
+    PL2 570
+    PL3 600
+    PL4 615
+    PL5 630;
+
+/* Situa cada slot con el siguiente slot */
+param consecutive_slots :=
+    S1 S2
+    S2 S3
+    S3 S4
+    S4 S5
+    S5 S6
+    S6 S6;
+
+end;
