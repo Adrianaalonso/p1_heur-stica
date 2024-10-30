@@ -19,7 +19,7 @@ var tickets{PLANES, FEES} >= 0, integer;
 maximize profit:
     sum{i in PLANES, j in FEES} price[j] * tickets[i, j];  
 
-/* Restricciones, la descripción extensa está en la memoria */
+/* Restricciones */
 s.t. num_max_tickets {i in PLANES}: 
     sum{j in FEES} tickets[i, j] <= seats_plane[i];  /* La suma de todos los tickets vendidos no puede exceder los asientos disponibles en cada avión */
 

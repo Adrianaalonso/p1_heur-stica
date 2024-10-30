@@ -12,14 +12,11 @@ set available_slot_4;
 
 param consecutive_slots{SLOT} symbolic; /* posiciona cada slot con el siguiente slot consecutivo */
 param previous_slot{SLOT} symbolic; /* posiciona cada slot con el slot anterior */
-
-
 param slot_start{SLOT}; /* Hora de inicio de cada slot */
 param programmed_arrival{PLANES}; /* Hora de llegada programada para cada avión */
 param additional_cost{PLANES}; /* Coste adicional asociado con el tiempo de espera de cada avión */
 param arrival_limit_time{PLANES}; /* Hora límite de llegada para cada avión */
-
-param T; 
+param T; /*penaliza las soluciones de la función objetivo no deseadas */
 
 /* Variable de decisión binaria que indica un avión i está asignado a un slot j y a un pista k */
 var does_plane_arrive{PLANES, SLOT, LANE} binary;
@@ -71,4 +68,4 @@ s.t. respect_lane_availability {i in PLANES, j in SLOT, k in LANE}:
 
 solve;
 display cost;
-end;
+
